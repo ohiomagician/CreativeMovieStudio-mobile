@@ -33,3 +33,16 @@ Two native apps, one backend (the existing shared Supabase project), one design.
 
 Rules: only the public publishable key ships in the apps; all data calls use the user's token (RLS applies);
 client password minimum is 8 (server minimum is 6); registration sends `data.full_name` so the existing trigger fills `display_name`.
+
+## GitHub synchronization rules (permanent)
+
+Canonical mobile repository: https://github.com/ohiomagician/creativemoviestudio-mobile (branch `main`).
+Note: GitHub is case-insensitive; the repository's canonical display name is `CreativeMovieStudio-mobile`.
+
+1. After every development task that changes application source code, commit and push the changes to the `main` branch of `ohiomagician/creativemoviestudio-mobile`.
+2. Report the resulting commit hash and a brief summary of the files changed.
+3. Never commit `.env` files, secrets, service-role keys, private credentials or other sensitive configuration. Also excluded: `.rork/` project state, generated `Config.swift`/`Config.kt` (can contain Rork's toolkit secret), and build outputs. Use `scripts/export-mobile-repo.sh` staging rules and scan before pushing.
+4. Keep the iOS (Swift, `ios/`) and Android (Kotlin, `android/`) implementations synchronized and maintain this parity document.
+5. Never modify the separate `CreativeMovieStudio-backend` repository unless explicitly requested.
+
+Caveats: each GitHub push goes through an approval card; binary assets (e.g. app icon PNG, Gradle wrapper jar) cannot be sent through the text-based bulk push API and are excluded rather than corrupted. If files are edited directly on GitHub, pull/merge them before the next push instead of overwriting.
