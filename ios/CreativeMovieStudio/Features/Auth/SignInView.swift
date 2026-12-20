@@ -11,11 +11,12 @@ struct SignInView: View {
     private var valid: Bool { AuthRules.isValidEmail(email) && !password.isEmpty }
 
     var body: some View {
-        AuthScaffold(title: "Welcome back", subtitle: "Sign in to continue your films.") {
-            AuthField(label: "Email", text: $email, keyboard: .emailAddress, contentType: .emailAddress)
-            AuthField(label: "Password", text: $password, isSecure: true, contentType: .password)
+        AuthScaffold(title: "Welcome back", subtitle: "Sign in to continue your films.", footer: {
             if let error { MessageBanner(text: error) }
             PrimaryButton(title: "Sign In", isLoading: busy, isEnabled: valid, action: submit)
+        }) {
+            AuthField(label: "Email", text: $email, keyboard: .emailAddress, contentType: .emailAddress)
+            AuthField(label: "Password", text: $password, isSecure: true, contentType: .password)
             HStack {
                 Button("Forgot password?") { path.append(.forgot) }
                 Spacer()

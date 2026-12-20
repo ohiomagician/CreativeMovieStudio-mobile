@@ -1,9 +1,20 @@
 import SwiftUI
 
-struct AuthScaffold<Content: View>: View {
+/// Auth screen frame. `footer` (messages and the main action) is pinned above the keyboard so it is never covered.
+struct AuthScaffold<Content: View, Footer: View>: View {
     let title: String
     let subtitle: String
+    @ViewBuilder var footer: Footer
     @ViewBuilder var content: Content
+
+    init(title: String, subtitle: String,
+         @ViewBuilder footer: () -> Footer,
+         @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.subtitle = subtitle
+        self.footer = footer()
+        self.content = content()
+    }
 
     var body: some View {
         ZStack {
@@ -19,11 +30,29 @@ struct AuthScaffold<Content: View>: View {
                     content
                 }
                 .padding(Theme.screenPadding)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if Footer.self != EmptyView.self {
+                VStack(spacing: 12) { footer }
+                    .padding(.horizontal, Theme.screenPadding)
+                    .padding(.top, 12).padding(.bottom, 12)
+                    .frame(maxWidth: 560)
+                    .frame(maxWidth: .infinity)
+                    .background(Theme.canvas.opacity(0.96))
+            }
+        }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarColorScheme(.dark, for: .navigationBar)
+    }
+}
+
+extension AuthScaffold where Footer == EmptyView {
+    init(title: String, subtitle: String, @ViewBuilder content: () -> Content) {
+        self.init(title: title, subtitle: subtitle, footer: { EmptyView() }, content: content)
     }
 }
 

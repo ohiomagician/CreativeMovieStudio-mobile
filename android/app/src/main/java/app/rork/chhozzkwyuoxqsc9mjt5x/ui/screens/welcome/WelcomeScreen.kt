@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -45,7 +46,8 @@ fun WelcomeScreen(onGetStarted: () -> Unit, onSignIn: () -> Unit) {
             ProjectorBeam()
             BrandMark(Modifier.align(Alignment.BottomStart).padding(horizontal = Brand.ScreenPadding, vertical = 8.dp))
         }
-        Column(Modifier.fillMaxWidth().padding(horizontal = Brand.ScreenPadding).padding(bottom = 12.dp)) {
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(horizontal = Brand.ScreenPadding).padding(bottom = 12.dp)) {
             Text("Creative Movie Studio", color = Brand.TextPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.8).sp)
             Spacer(Modifier.height(10.dp))
             Text("Your films, from idea to screen.", color = Brand.TextSecondary, fontSize = 17.sp)
@@ -58,6 +60,7 @@ fun WelcomeScreen(onGetStarted: () -> Unit, onSignIn: () -> Unit) {
                 Box(Modifier.size(6.dp).clip(CircleShape).background(if (status == BackendStatus.Connected) Brand.Accent else Brand.TextSecondary))
                 Text("  " + statusText(status), color = Brand.TextSecondary, fontSize = 13.sp)
             }
+        }
         }
     }
 }

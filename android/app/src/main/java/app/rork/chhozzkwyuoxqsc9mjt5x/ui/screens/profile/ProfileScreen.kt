@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -29,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.rork.chhozzkwyuoxqsc9mjt5x.core.SessionState
@@ -47,7 +49,7 @@ fun ProfileScreen(state: SessionState, onRefresh: () -> Unit, onSignOut: () -> U
 
     PullToRefreshBox(isRefreshing = state.isLoadingProfile && state.profile != null, onRefresh = onRefresh, modifier = Modifier.fillMaxSize().background(Brand.Canvas)) {
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(Brand.ScreenPadding),
+            Modifier.fillMaxWidth().widthIn(max = 560.dp).fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(Brand.ScreenPadding),
             verticalArrangement = Arrangement.spacedBy(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -89,9 +91,17 @@ private fun Card(title: String, content: @Composable () -> Unit) {
 
 @Composable
 private fun Row2(label: String, value: String) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 50.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, color = Brand.TextSecondary, fontSize = 17.sp)
-        Text(value, color = Brand.TextPrimary, fontSize = 17.sp, textAlign = TextAlign.End, modifier = Modifier.padding(start = 16.dp))
+    if (value.length > 22) {
+        // Long values (e.g. email addresses): label above, the full value below, wrapping as needed.
+        Column(Modifier.fillMaxWidth().heightIn(min = 50.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(label, color = Brand.TextSecondary, fontSize = 13.sp)
+            Text(value, color = Brand.TextPrimary, fontSize = 17.sp)
+        }
+    } else {
+        Row(Modifier.fillMaxWidth().heightIn(min = 50.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(label, color = Brand.TextSecondary, fontSize = 17.sp)
+            Text(value, color = Brand.TextPrimary, fontSize = 17.sp, textAlign = TextAlign.End, modifier = Modifier.padding(start = 16.dp))
+        }
     }
 }
 

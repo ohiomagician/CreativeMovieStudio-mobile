@@ -34,6 +34,12 @@ Two native apps, one backend (the existing shared Supabase project), one design.
 Rules: only the public publishable key ships in the apps; all data calls use the user's token (RLS applies);
 client password minimum is 8 (server minimum is 6); registration sends `data.full_name` so the existing trigger fills `display_name`.
 
+### Phase 1 completion notes (2026-12-20)
+- Layout parity: `AuthScaffold` pins its footer (banner + primary button) above the keyboard on both platforms; content is capped at 560 pt/dp and centered (auth screens, Profile, Welcome text block). Profile rows stack label over value when the value is long (iOS `ViewThatFits`, Android `Row2`).
+- Verify and reset also work by an 8-digit code typed in the app (`mailer_otp_length=8`).
+- Known limits (see the Phase 1 report): email templates cannot be edited on the free tier with the default sender (no `{{ .Token }}` in emails); mobile deep links need an approved `uri_allow_list` entry (unregistered `redirect_to` falls back to `site_url`, currently `http://localhost:3000`); default sender allows very few emails per hour; production needs custom SMTP.
+- Verified on simulators: iOS full recovery by code; both platforms register/verify/profile/sign-out/keyboard. Android recovery not yet verified (email quota).
+
 ## GitHub synchronization rules (permanent)
 
 Canonical mobile repository: https://github.com/ohiomagician/creativemoviestudio-mobile (branch `main`).

@@ -13,12 +13,13 @@ struct VerifyEmailView: View {
 
     var body: some View {
         AuthScaffold(title: "Verify your email",
-                     subtitle: "We sent a confirmation email to \(email). Open the link in it, then come back and tap \"I've confirmed my email\". If the email shows a code, enter it below instead.") {
-            PrimaryButton(title: "I've confirmed my email", isLoading: busy, action: continueAfterLink)
-            AuthField(label: "Verification code (optional)", text: $code, keyboard: .numberPad, contentType: .oneTimeCode)
-            SecondaryButton(title: "Verify with code", isEnabled: code.count >= 6 && !busy, action: verifyCode)
+                     subtitle: "We sent a confirmation email to \(email). Open the link in it, then come back and tap \"I've confirmed my email\". If the email shows a code, enter it below instead.", footer: {
             if let error { MessageBanner(text: error) }
             if let info { MessageBanner(text: info, tone: .info) }
+            PrimaryButton(title: "I've confirmed my email", isLoading: busy, action: continueAfterLink)
+        }) {
+            AuthField(label: "Verification code (optional)", text: $code, keyboard: .numberPad, contentType: .oneTimeCode)
+            SecondaryButton(title: "Verify with code", isEnabled: code.count >= 6 && !busy, action: verifyCode)
             Button(cooldown > 0 ? "Resend email in \(cooldown)s" : "Resend email", action: resend)
                 .disabled(cooldown > 0 || resending)
                 .font(.system(size: 15, weight: .medium))

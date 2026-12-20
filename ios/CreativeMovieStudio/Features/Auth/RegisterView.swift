@@ -22,16 +22,17 @@ struct RegisterView: View {
     }
 
     var body: some View {
-        AuthScaffold(title: "Create your account", subtitle: "Start making films with Creative Movie Studio.") {
-            AuthField(label: "Full name", text: $name, contentType: .name, capitalize: true)
-            AuthField(label: "Email", text: $email, keyboard: .emailAddress, contentType: .emailAddress)
-            AuthField(label: "Password", text: $password, isSecure: true, contentType: .newPassword)
-            AuthField(label: "Confirm password", text: $confirm, isSecure: true, contentType: .newPassword)
+        AuthScaffold(title: "Create your account", subtitle: "Start making films with Creative Movie Studio.", footer: {
             if let msg = error ?? problem { MessageBanner(text: msg) }
             PrimaryButton(title: "Create Account", isLoading: busy, isEnabled: valid, action: submit)
             if emailTaken {
                 SecondaryButton(title: "Sign in instead") { path = [.signIn] }
             }
+        }) {
+            AuthField(label: "Full name", text: $name, contentType: .name, capitalize: true)
+            AuthField(label: "Email", text: $email, keyboard: .emailAddress, contentType: .emailAddress)
+            AuthField(label: "Password", text: $password, isSecure: true, contentType: .newPassword)
+            AuthField(label: "Confirm password", text: $confirm, isSecure: true, contentType: .newPassword)
         }
     }
 

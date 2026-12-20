@@ -8,10 +8,11 @@ struct ForgotPasswordView: View {
     @State private var error: String?
 
     var body: some View {
-        AuthScaffold(title: "Reset your password", subtitle: "Enter your account email and we'll send you a reset email.") {
-            AuthField(label: "Email", text: $email, keyboard: .emailAddress, contentType: .emailAddress)
+        AuthScaffold(title: "Reset your password", subtitle: "Enter your account email and we'll send you a reset email.", footer: {
             if let error { MessageBanner(text: error) }
             PrimaryButton(title: "Send Reset Email", isLoading: busy, isEnabled: AuthRules.isValidEmail(email), action: submit)
+        }) {
+            AuthField(label: "Email", text: $email, keyboard: .emailAddress, contentType: .emailAddress)
         }
     }
 
@@ -44,10 +45,7 @@ struct ResetPasswordView: View {
 
     var body: some View {
         AuthScaffold(title: "Choose a new password",
-                     subtitle: "If \(email) has an account, we've sent it a reset email. Enter the code from that email and your new password.") {
-            AuthField(label: "Code from email", text: $code, keyboard: .numberPad, contentType: .oneTimeCode)
-            AuthField(label: "New password", text: $password, isSecure: true, contentType: .newPassword)
-            AuthField(label: "Confirm new password", text: $confirm, isSecure: true, contentType: .newPassword)
+                     subtitle: "If \(email) has an account, we've sent it a reset email. Enter the code from that email and your new password.", footer: {
             if !password.isEmpty && password.count < AuthRules.minPasswordLength {
                 MessageBanner(text: "Password must be at least \(AuthRules.minPasswordLength) characters.")
             } else if !confirm.isEmpty && confirm != password {
@@ -55,6 +53,10 @@ struct ResetPasswordView: View {
             }
             if let error { MessageBanner(text: error) }
             PrimaryButton(title: "Update Password", isLoading: busy, isEnabled: valid, action: submit)
+        }) {
+            AuthField(label: "Code from email", text: $code, keyboard: .numberPad, contentType: .oneTimeCode)
+            AuthField(label: "New password", text: $password, isSecure: true, contentType: .newPassword)
+            AuthField(label: "Confirm new password", text: $confirm, isSecure: true, contentType: .newPassword)
         }
     }
 

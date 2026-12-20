@@ -1,6 +1,8 @@
 package app.rork.chhozzkwyuoxqsc9mjt5x.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,7 +47,8 @@ import app.rork.chhozzkwyuoxqsc9mjt5x.ui.theme.Brand
 
 @Composable
 fun AuthScaffold(title: String, subtitle: String, onBack: (() -> Unit)?, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxSize().background(Brand.Canvas).statusBarsPadding().imePadding()) {
+    Box(Modifier.fillMaxSize().background(Brand.Canvas).statusBarsPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
+    Column(Modifier.fillMaxWidth().widthIn(max = 560.dp)) {
         if (onBack != null) {
             IconButton(onClick = onBack, Modifier.padding(start = 8.dp)) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Brand.Accent)
@@ -59,6 +62,7 @@ fun AuthScaffold(title: String, subtitle: String, onBack: (() -> Unit)?, content
             Text(subtitle, color = Brand.TextSecondary, fontSize = 17.sp)
             content()
         }
+    }
     }
 }
 

@@ -34,6 +34,8 @@ struct ProfileView: View {
                     }
                 }
                 .padding(Theme.screenPadding)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
             }
             .refreshable { await session.loadProfile() }
             if session.isLoadingProfile && session.profile == nil { ProgressView().tint(Theme.accent) }
@@ -61,10 +63,19 @@ struct ProfileView: View {
     }
 
     private func row(_ label: String, _ value: String) -> some View {
-        HStack {
-            Text(label).foregroundStyle(Theme.textSecondary)
-            Spacer()
-            Text(value).foregroundStyle(Theme.textPrimary).multilineTextAlignment(.trailing)
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                Text(label).foregroundStyle(Theme.textSecondary)
+                Spacer(minLength: 12)
+                Text(value).foregroundStyle(Theme.textPrimary).lineLimit(1)
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(label).font(.system(size: 13)).foregroundStyle(Theme.textSecondary)
+                Text(value).foregroundStyle(Theme.textPrimary)
+                    .lineLimit(2).truncationMode(.middle).minimumScaleFactor(0.8)
+                    .textSelection(.enabled)
+            }
+            .padding(.vertical, 8)
         }
         .font(.system(size: 17))
         .padding(.horizontal, 16).frame(minHeight: 50)

@@ -32,6 +32,8 @@ struct WelcomeView: View {
                 }
                 .padding(.horizontal, Theme.screenPadding)
                 .padding(.bottom, 12)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
             }
         }
         .task { status = await SupabaseService.shared.checkConnection() }
