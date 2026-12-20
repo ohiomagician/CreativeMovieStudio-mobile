@@ -1,0 +1,20 @@
+{
+  "apps": [
+    {
+      "path": "ios",
+      "framework": "swift",
+      "settings": {
+        "swiftSibling": false,
+        "displayName": "Creative Movie Studio",
+        "iosBundleId": "com.creativesoftwarestudios.creativemoviestudio"
+      },
+      "name": "Creative Movie Studio"
+    },
+    {
+      "path": "android",
+      "framework": "kotlin",
+      "name": "Creative Movie Studio"
+    }
+  ],
+  "$schema": "https://rork.com/schema/rork.json"
+}
